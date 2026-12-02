@@ -51,8 +51,11 @@ def preprocess_image_for_ocr(image: Any) -> Any:
         img = img.convert("L")
 
     width, height = img.size
-    if width < 1200:
-        scale = min(2.0, 1200.0 / max(width, 1))
+    if width < 1000:
+        scale = min(2.0, 1000.0 / max(width, 1))
+        img = img.resize((int(width * scale), int(height * scale)), Image.Resampling.LANCZOS)
+    elif max(width, height) > 1600:
+        scale = 1600.0 / max(width, height)
         img = img.resize((int(width * scale), int(height * scale)), Image.Resampling.LANCZOS)
 
     img = ImageOps.autocontrast(img, cutoff=1)
