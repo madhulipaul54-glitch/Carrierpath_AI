@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+
+# Uploaded resumes & generated temp files
+backend/app/storage/resumes/*
+!backend/app/storage/resumes/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
